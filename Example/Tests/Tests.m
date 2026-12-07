@@ -101,5 +101,47 @@
     XCTAssertEqual(bar.fakeView.alpha * bar.fakeView.contentView.alpha, 0);
 }
 
+- (void)testTopScrollEdgeEffectFollowsBarAlphaOnIOS27 {
+    if (@available(iOS 27.0, *)) {
+        UIViewController *page = [UIViewController new];
+        UIView *content = [UIView new];
+        UIScrollView *scrollView = [UIScrollView new];
+        [page.view addSubview:content];
+        [content addSubview:scrollView];
+        page.hbd_barAlpha = 0.01;
+        page.hbd_barHidden = YES;
+
+        HBDNavigationController *nav = [[HBDNavigationController alloc] initWithRootViewController:page];
+        nav.view.frame = CGRectMake(0, 0, 466, 678);
+        [nav.view layoutIfNeeded];
+        XCTAssertTrue(scrollView.topEdgeEffect.hidden);
+        XCTAssertFalse(scrollView.bottomEdgeEffect.hidden);
+
+        page.hbd_barHidden = NO;
+        [page hbd_setNeedsUpdateNavigationBar];
+        XCTAssertTrue(scrollView.topEdgeEffect.hidden);
+        XCTAssertEqualWithAccuracy(page.hbd_barAlpha, 0.01, 0.001);
+
+        page.hbd_barAlpha = 1;
+        [page hbd_setNeedsUpdateNavigationBar];
+        XCTAssertFalse(scrollView.topEdgeEffect.hidden);
+
+        page.hbd_barHidden = YES;
+        [page hbd_setNeedsUpdateNavigationBar];
+        XCTAssertTrue(scrollView.topEdgeEffect.hidden);
+
+        page.hbd_barHidden = NO;
+        [page hbd_setNeedsUpdateNavigationBar];
+        XCTAssertFalse(scrollView.topEdgeEffect.hidden);
+
+        scrollView.topEdgeEffect.hidden = YES;
+        page.hbd_barHidden = YES;
+        [page hbd_setNeedsUpdateNavigationBar];
+        page.hbd_barHidden = NO;
+        [page hbd_setNeedsUpdateNavigationBar];
+        XCTAssertTrue(scrollView.topEdgeEffect.hidden);
+    }
+}
+
 @end
 

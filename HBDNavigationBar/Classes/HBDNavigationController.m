@@ -67,6 +67,42 @@ static void HBDUpdateHiddenBarInset(UIViewController *vc, UIView *navigationBar)
     }
 }
 
+static void HBDHideTopScrollEdgeEffects(UIView *view, NSHashTable<UIScrollEdgeEffect *> *hiddenEffects) API_AVAILABLE(ios(26.0)) {
+    if ([view isKindOfClass:UIScrollView.class]) {
+        UIScrollEdgeEffect *effect = ((UIScrollView *)view).topEdgeEffect;
+        if (!effect.hidden) {
+            effect.hidden = YES;
+            [hiddenEffects addObject:effect];
+        }
+        return;
+    }
+
+    for (UIView *subview in view.subviews) {
+        HBDHideTopScrollEdgeEffects(subview, hiddenEffects);
+    }
+}
+
+static void HBDUpdateTopScrollEdgeEffect(UIViewController *vc) {
+    if (@available(iOS 27.0, *)) {
+        static char hiddenEffectsKey;
+        NSHashTable<UIScrollEdgeEffect *> *hiddenEffects = objc_getAssociatedObject(vc, &hiddenEffectsKey);
+        if (vc.hbd_barAlpha < 1.0 && vc.isViewLoaded) {
+            if (!hiddenEffects) {
+                hiddenEffects = [NSHashTable weakObjectsHashTable];
+                objc_setAssociatedObject(vc, &hiddenEffectsKey, hiddenEffects, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            }
+            // The system's top edge effect has its own opacity, including on WebKit's scroll view.
+            UIScrollView *scrollView = [vc contentScrollViewForEdge:NSDirectionalRectEdgeTop];
+            HBDHideTopScrollEdgeEffects(scrollView ?: vc.view, hiddenEffects);
+        } else if (hiddenEffects) {
+            for (UIScrollEdgeEffect *effect in hiddenEffects) {
+                effect.hidden = NO;
+            }
+            objc_setAssociatedObject(vc, &hiddenEffectsKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
+    }
+}
+
 BOOL isImageEqual(UIImage *image1, UIImage *image2) {
     if (image1 == image2) {
         return YES;
@@ -765,6 +801,7 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
     self.navigationBar.tintColor = vc.hbd_tintColor;
     self.navigationBar.titleTextAttributes = vc.hbd_titleTextAttributes;
     [self.navigationBar hbd_setContentHidden:vc.hbd_barHidden];
+    HBDUpdateTopScrollEdgeEffect(vc);
     self.navigationBar.standardAppearance.titleTextAttributes = vc.hbd_titleTextAttributes;
     self.navigationBar.scrollEdgeAppearance.titleTextAttributes = vc.hbd_titleTextAttributes;
     self.navigationBar.compactAppearance.titleTextAttributes = vc.hbd_titleTextAttributes;
