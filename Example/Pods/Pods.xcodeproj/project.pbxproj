@@ -7,80 +7,84 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		27E27C4D87B64B2456CED128C362500A /* Pods-HBDNavigationBar_Tests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = E758FE7F2D9C936949B2FB79CD01A0A4 /* Pods-HBDNavigationBar_Tests-dummy.m */; };
-		509DE96F967E7A47562933F4AF4BA053 /* HBDNavigationBar.h in Headers */ = {isa = PBXBuildFile; fileRef = A42E9E3E29487BCC73D9C41213B615C8 /* HBDNavigationBar.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		8BF942BB86156CEBC1C617587516E144 /* UIViewController+HBD.h in Headers */ = {isa = PBXBuildFile; fileRef = B3254C89F6F313BE40F6AB764E32C4BC /* UIViewController+HBD.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		9AD3C67631926420280362CA3BE4E7C8 /* Pods-HBDNavigationBar_Example-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = C9ECC296FA9F352E9A54B2B8B69670D9 /* Pods-HBDNavigationBar_Example-dummy.m */; };
-		AAB597E73DE4146E1484BDF1F9E4F430 /* UIViewController+HBD.m in Sources */ = {isa = PBXBuildFile; fileRef = BEE1668D8C9D86212F900075047AF3A5 /* UIViewController+HBD.m */; };
-		B57DA4687FC8D055F27792D7321DF3E7 /* HBDNavigationBar-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = CA972CA6509E0E61483B0FB043075B3F /* HBDNavigationBar-dummy.m */; };
-		BA06ED49CBBD8135BFC5B7D6D4851989 /* HBDNavigationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 03E212C70A538A87D60644B78AC9150D /* HBDNavigationController.m */; };
-		C3FB88FF693D373F82D9CF8FD2DEEB3D /* HBDNavigationController.h in Headers */ = {isa = PBXBuildFile; fileRef = B5ECADE9A8105980E0E435F1D921CD80 /* HBDNavigationController.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		EAC75BA58D3D8BE434BD8FEAC50A6083 /* HBDNavigationBar.m in Sources */ = {isa = PBXBuildFile; fileRef = 708D1369C509E7FAA6FCDF3EB42FFED2 /* HBDNavigationBar.m */; };
+		1FA588FD3D8EF13E5EC81DA24173AA3E /* UINavigationController+HBD.m in Sources */ = {isa = PBXBuildFile; fileRef = 9D54E8EF280808C2594C4C2BA867C2FC /* UINavigationController+HBD.m */; };
+		44C1E31E5BB4E33824E7536BA03B2D6B /* HBDNavigationBar.h in Headers */ = {isa = PBXBuildFile; fileRef = 418E6E746F9BA4647545F48624605B43 /* HBDNavigationBar.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		82DB0C63628D456CA1194156B2FF5984 /* HBDNavigationController.h in Headers */ = {isa = PBXBuildFile; fileRef = 1ACFFDF3A4829E5C614DF991A5AA9F01 /* HBDNavigationController.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		82FE771CBA9151C95E5EBDC06F3E9E59 /* UIViewController+HBD.h in Headers */ = {isa = PBXBuildFile; fileRef = 844E92F75D867B7A6C81E81FBEADAA5F /* UIViewController+HBD.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		8799B09499E1437B72F23F0D77DE6CB5 /* Pods-HBDNavigationBar_Tests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = E758FE7F2D9C936949B2FB79CD01A0A4 /* Pods-HBDNavigationBar_Tests-dummy.m */; };
+		896A57FD62890107F9B56314A96597AC /* HBDNavigationBar.m in Sources */ = {isa = PBXBuildFile; fileRef = A75756B5A12D54F3884FF530BBC25757 /* HBDNavigationBar.m */; };
+		8CB86D5DC1B39D2993A874F067092F81 /* HBDNavigationController.m in Sources */ = {isa = PBXBuildFile; fileRef = C710AD7D0DA88DB4E425624EC065AF00 /* HBDNavigationController.m */; };
+		A724A36B7A779D4A431119C8E8D79EBC /* UIViewController+HBD.m in Sources */ = {isa = PBXBuildFile; fileRef = 24DF662B96BAE4F27C525E3E6682AC9E /* UIViewController+HBD.m */; };
+		B3AA8BFF05A4A0143A0A215B61CABB72 /* HBDNavigationBar-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 202D41E2D3D0ABC4D158125D8059E29D /* HBDNavigationBar-dummy.m */; };
+		F63C07C3259075375E5116905E83BC30 /* Pods-HBDNavigationBar_Example-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = C9ECC296FA9F352E9A54B2B8B69670D9 /* Pods-HBDNavigationBar_Example-dummy.m */; };
+		F92A85EF1A2D2C5EC1FF877895478CC1 /* UINavigationController+HBD.h in Headers */ = {isa = PBXBuildFile; fileRef = 93A79FD881FE56DA2E30C47FB0925779 /* UINavigationController+HBD.h */; settings = {ATTRIBUTES = (Project, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		1AA20A394A3B9311EACB502B2C7DB63A /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1075D76821AB59C63D215759CC7CB0A7;
-			remoteInfo = HBDNavigationBar;
-		};
-		415F2405496C33D9CF7506516AB1E968 /* PBXContainerItemProxy */ = {
+		37EA5959C16BDAAF4ECA4A6BA414B7ED /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 448E44C176A30038DEF6293723E6FA0B;
 			remoteInfo = "Pods-HBDNavigationBar_Example";
 		};
+		CDB45988A15265517F2BD90A99D63CE8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1075D76821AB59C63D215759CC7CB0A7;
+			remoteInfo = HBDNavigationBar;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		035DAF5E0261E1C66CB822D7EE45393E /* HBDNavigationBar.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = HBDNavigationBar.release.xcconfig; sourceTree = "<group>"; };
-		03E212C70A538A87D60644B78AC9150D /* HBDNavigationController.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = HBDNavigationController.m; path = HBDNavigationBar/Classes/HBDNavigationController.m; sourceTree = "<group>"; };
-		0FC3A1AF672B353EC6115D508F6E07D6 /* HBDNavigationBar.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = HBDNavigationBar.debug.xcconfig; sourceTree = "<group>"; };
-		1D3F83756BC2B0525BCBCBAF096CA50C /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; path = README.md; sourceTree = "<group>"; };
-		2506257DC3D09691DA6D8D05B9934853 /* HBDNavigationBar.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; path = HBDNavigationBar.podspec; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		081D6A9E2AF40C5E22F7742138AD1951 /* HBDNavigationBar-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "HBDNavigationBar-prefix.pch"; sourceTree = "<group>"; };
+		1ACFFDF3A4829E5C614DF991A5AA9F01 /* HBDNavigationController.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = HBDNavigationController.h; path = HBDNavigationBar/Classes/HBDNavigationController.h; sourceTree = "<group>"; };
+		202D41E2D3D0ABC4D158125D8059E29D /* HBDNavigationBar-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "HBDNavigationBar-dummy.m"; sourceTree = "<group>"; };
+		24DF662B96BAE4F27C525E3E6682AC9E /* UIViewController+HBD.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UIViewController+HBD.m"; path = "HBDNavigationBar/Classes/UIViewController+HBD.m"; sourceTree = "<group>"; };
+		2663E1C88D6D02D1E0DBE00710D5E0B8 /* HBDNavigationBar.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; path = HBDNavigationBar.podspec; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		4080912C7C19D96CD1861F5CCD1BD6D5 /* Pods-HBDNavigationBar_Example */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "Pods-HBDNavigationBar_Example"; path = "libPods-HBDNavigationBar_Example.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		418E6E746F9BA4647545F48624605B43 /* HBDNavigationBar.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = HBDNavigationBar.h; path = HBDNavigationBar/Classes/HBDNavigationBar.h; sourceTree = "<group>"; };
 		6E65573D28330C75E8A4E0EA37DC9492 /* Pods-HBDNavigationBar_Tests */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "Pods-HBDNavigationBar_Tests"; path = "libPods-HBDNavigationBar_Tests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		708D1369C509E7FAA6FCDF3EB42FFED2 /* HBDNavigationBar.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = HBDNavigationBar.m; path = HBDNavigationBar/Classes/HBDNavigationBar.m; sourceTree = "<group>"; };
-		7A0853D74F67F1BA8A7A8FAE2F001996 /* HBDNavigationBar-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "HBDNavigationBar-prefix.pch"; sourceTree = "<group>"; };
 		7E6BF2D5DDD8A899175FF3C7E0B6D52D /* Pods-HBDNavigationBar_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-HBDNavigationBar_Tests.debug.xcconfig"; sourceTree = "<group>"; };
+		844E92F75D867B7A6C81E81FBEADAA5F /* UIViewController+HBD.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIViewController+HBD.h"; path = "HBDNavigationBar/Classes/UIViewController+HBD.h"; sourceTree = "<group>"; };
 		89C20BF3874C67245C6B5883CEB19B7B /* Pods-HBDNavigationBar_Example-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-HBDNavigationBar_Example-acknowledgements.plist"; sourceTree = "<group>"; };
+		93A79FD881FE56DA2E30C47FB0925779 /* UINavigationController+HBD.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UINavigationController+HBD.h"; path = "HBDNavigationBar/Classes/UINavigationController+HBD.h"; sourceTree = "<group>"; };
 		93FAA0B6B2D5D97E58587CF13FB4674C /* Pods-HBDNavigationBar_Tests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-HBDNavigationBar_Tests-acknowledgements.plist"; sourceTree = "<group>"; };
+		9D54E8EF280808C2594C4C2BA867C2FC /* UINavigationController+HBD.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UINavigationController+HBD.m"; path = "HBDNavigationBar/Classes/UINavigationController+HBD.m"; sourceTree = "<group>"; };
 		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		A42E9E3E29487BCC73D9C41213B615C8 /* HBDNavigationBar.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = HBDNavigationBar.h; path = HBDNavigationBar/Classes/HBDNavigationBar.h; sourceTree = "<group>"; };
+		A0876E8E401E9B90DA4B41C645C37C66 /* HBDNavigationBar.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = HBDNavigationBar.debug.xcconfig; sourceTree = "<group>"; };
+		A75756B5A12D54F3884FF530BBC25757 /* HBDNavigationBar.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = HBDNavigationBar.m; path = HBDNavigationBar/Classes/HBDNavigationBar.m; sourceTree = "<group>"; };
 		A97F9FD05DF3A863A9521942ED3E8565 /* Pods-HBDNavigationBar_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-HBDNavigationBar_Example.debug.xcconfig"; sourceTree = "<group>"; };
-		B3254C89F6F313BE40F6AB764E32C4BC /* UIViewController+HBD.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIViewController+HBD.h"; path = "HBDNavigationBar/Classes/UIViewController+HBD.h"; sourceTree = "<group>"; };
-		B5ECADE9A8105980E0E435F1D921CD80 /* HBDNavigationController.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = HBDNavigationController.h; path = HBDNavigationBar/Classes/HBDNavigationController.h; sourceTree = "<group>"; };
-		B94EACAE8193E2637ED120D6EF997FA6 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; path = LICENSE; sourceTree = "<group>"; };
-		BEE1668D8C9D86212F900075047AF3A5 /* UIViewController+HBD.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UIViewController+HBD.m"; path = "HBDNavigationBar/Classes/UIViewController+HBD.m"; sourceTree = "<group>"; };
+		C43CF63FAFF377A33EB439F5731A3E23 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; path = LICENSE; sourceTree = "<group>"; };
+		C66E73A6D3C59AD5C0920A860E580F70 /* HBDNavigationBar.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = HBDNavigationBar.release.xcconfig; sourceTree = "<group>"; };
+		C710AD7D0DA88DB4E425624EC065AF00 /* HBDNavigationController.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = HBDNavigationController.m; path = HBDNavigationBar/Classes/HBDNavigationController.m; sourceTree = "<group>"; };
 		C9BB9A5F1CA87A2DCFF96128C61185FE /* Pods-HBDNavigationBar_Example-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-HBDNavigationBar_Example-acknowledgements.markdown"; sourceTree = "<group>"; };
 		C9ECC296FA9F352E9A54B2B8B69670D9 /* Pods-HBDNavigationBar_Example-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-HBDNavigationBar_Example-dummy.m"; sourceTree = "<group>"; };
-		CA972CA6509E0E61483B0FB043075B3F /* HBDNavigationBar-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "HBDNavigationBar-dummy.m"; sourceTree = "<group>"; };
 		D9D655DBA65BE9BCE7572FC7A768FFBF /* Pods-HBDNavigationBar_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-HBDNavigationBar_Tests.release.xcconfig"; sourceTree = "<group>"; };
 		E758FE7F2D9C936949B2FB79CD01A0A4 /* Pods-HBDNavigationBar_Tests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-HBDNavigationBar_Tests-dummy.m"; sourceTree = "<group>"; };
 		E7D389133D21FC42E51FCCD15E37CA8C /* Pods-HBDNavigationBar_Tests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-HBDNavigationBar_Tests-acknowledgements.markdown"; sourceTree = "<group>"; };
+		F1282D68798CD2DE4317A18A7AF91892 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; path = README.md; sourceTree = "<group>"; };
 		FC3F4781CB6E0F1003784ADF2A2ECA89 /* Pods-HBDNavigationBar_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-HBDNavigationBar_Example.release.xcconfig"; sourceTree = "<group>"; };
 		FC673151C5497BC8027FF15C04A83C54 /* HBDNavigationBar */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = HBDNavigationBar; path = libHBDNavigationBar.a; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		31783269E40ED285492C48BF3842C40C /* Frameworks */ = {
+		5B28513741CECC10E3AF0F2B8E7CE7DB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		56A71F38CCB163A2FCBB73E8F6B07247 /* Frameworks */ = {
+		6CDCD08E834B98B616B0F5B7E1DDDE77 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8D8D0D5768EB5795650E8A3A922A3C1F /* Frameworks */ = {
+		B13B43581A7907A4B7E269894DA5AA7E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -90,16 +94,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		3CD337360BB2C1678A8666E150988780 /* Pod */ = {
-			isa = PBXGroup;
-			children = (
-				2506257DC3D09691DA6D8D05B9934853 /* HBDNavigationBar.podspec */,
-				B94EACAE8193E2637ED120D6EF997FA6 /* LICENSE */,
-				1D3F83756BC2B0525BCBCBAF096CA50C /* README.md */,
-			);
-			name = Pod;
-			sourceTree = "<group>";
-		};
 		46CE9492E0D585CE1EC621B8A8036B2C /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -110,18 +104,6 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		692C1ACDD3F25BD746C2B315014797B4 /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				CA972CA6509E0E61483B0FB043075B3F /* HBDNavigationBar-dummy.m */,
-				7A0853D74F67F1BA8A7A8FAE2F001996 /* HBDNavigationBar-prefix.pch */,
-				0FC3A1AF672B353EC6115D508F6E07D6 /* HBDNavigationBar.debug.xcconfig */,
-				035DAF5E0261E1C66CB822D7EE45393E /* HBDNavigationBar.release.xcconfig */,
-			);
-			name = "Support Files";
-			path = "Example/Pods/Target Support Files/HBDNavigationBar";
-			sourceTree = "<group>";
-		};
 		74D7B1372AF4794933E4A4DBD861133D /* Targets Support Files */ = {
 			isa = PBXGroup;
 			children = (
@@ -129,6 +111,44 @@
 				C01EA84269F80BB3F2E8AD0B7494605F /* Pods-HBDNavigationBar_Tests */,
 			);
 			name = "Targets Support Files";
+			sourceTree = "<group>";
+		};
+		8905B1DB7A687A56705F594773BFFB12 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				202D41E2D3D0ABC4D158125D8059E29D /* HBDNavigationBar-dummy.m */,
+				081D6A9E2AF40C5E22F7742138AD1951 /* HBDNavigationBar-prefix.pch */,
+				A0876E8E401E9B90DA4B41C645C37C66 /* HBDNavigationBar.debug.xcconfig */,
+				C66E73A6D3C59AD5C0920A860E580F70 /* HBDNavigationBar.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "Example/Pods/Target Support Files/HBDNavigationBar";
+			sourceTree = "<group>";
+		};
+		9ACDC17906C6105FEC81A0B425DF029B /* HBDNavigationBar */ = {
+			isa = PBXGroup;
+			children = (
+				418E6E746F9BA4647545F48624605B43 /* HBDNavigationBar.h */,
+				A75756B5A12D54F3884FF530BBC25757 /* HBDNavigationBar.m */,
+				1ACFFDF3A4829E5C614DF991A5AA9F01 /* HBDNavigationController.h */,
+				C710AD7D0DA88DB4E425624EC065AF00 /* HBDNavigationController.m */,
+				93A79FD881FE56DA2E30C47FB0925779 /* UINavigationController+HBD.h */,
+				9D54E8EF280808C2594C4C2BA867C2FC /* UINavigationController+HBD.m */,
+				844E92F75D867B7A6C81E81FBEADAA5F /* UIViewController+HBD.h */,
+				24DF662B96BAE4F27C525E3E6682AC9E /* UIViewController+HBD.m */,
+				F9DFF7AFCD5BFDD04A3D2C9A257E9B41 /* Pod */,
+				8905B1DB7A687A56705F594773BFFB12 /* Support Files */,
+			);
+			name = HBDNavigationBar;
+			path = ../..;
+			sourceTree = "<group>";
+		};
+		9B3132D0FA9724CD0C4B610E18A931FC /* Development Pods */ = {
+			isa = PBXGroup;
+			children = (
+				9ACDC17906C6105FEC81A0B425DF029B /* HBDNavigationBar */,
+			);
+			name = "Development Pods";
 			sourceTree = "<group>";
 		};
 		BD293C9F7D85BDFECE5A4220F8EEE00D /* Pods-HBDNavigationBar_Example */ = {
@@ -157,39 +177,15 @@
 			path = "Target Support Files/Pods-HBDNavigationBar_Tests";
 			sourceTree = "<group>";
 		};
-		C447C44484BE9572EA9268C59025EEFC /* Development Pods */ = {
-			isa = PBXGroup;
-			children = (
-				D33EE6721FC6B637906844F8E6EE9189 /* HBDNavigationBar */,
-			);
-			name = "Development Pods";
-			sourceTree = "<group>";
-		};
 		CF1408CF629C7361332E53B88F7BD30C = {
 			isa = PBXGroup;
 			children = (
 				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
-				C447C44484BE9572EA9268C59025EEFC /* Development Pods */,
+				9B3132D0FA9724CD0C4B610E18A931FC /* Development Pods */,
 				D89477F20FB1DE18A04690586D7808C4 /* Frameworks */,
 				46CE9492E0D585CE1EC621B8A8036B2C /* Products */,
 				74D7B1372AF4794933E4A4DBD861133D /* Targets Support Files */,
 			);
-			sourceTree = "<group>";
-		};
-		D33EE6721FC6B637906844F8E6EE9189 /* HBDNavigationBar */ = {
-			isa = PBXGroup;
-			children = (
-				A42E9E3E29487BCC73D9C41213B615C8 /* HBDNavigationBar.h */,
-				708D1369C509E7FAA6FCDF3EB42FFED2 /* HBDNavigationBar.m */,
-				B5ECADE9A8105980E0E435F1D921CD80 /* HBDNavigationController.h */,
-				03E212C70A538A87D60644B78AC9150D /* HBDNavigationController.m */,
-				B3254C89F6F313BE40F6AB764E32C4BC /* UIViewController+HBD.h */,
-				BEE1668D8C9D86212F900075047AF3A5 /* UIViewController+HBD.m */,
-				3CD337360BB2C1678A8666E150988780 /* Pod */,
-				692C1ACDD3F25BD746C2B315014797B4 /* Support Files */,
-			);
-			name = HBDNavigationBar;
-			path = ../..;
 			sourceTree = "<group>";
 		};
 		D89477F20FB1DE18A04690586D7808C4 /* Frameworks */ = {
@@ -199,30 +195,41 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		F9DFF7AFCD5BFDD04A3D2C9A257E9B41 /* Pod */ = {
+			isa = PBXGroup;
+			children = (
+				2663E1C88D6D02D1E0DBE00710D5E0B8 /* HBDNavigationBar.podspec */,
+				C43CF63FAFF377A33EB439F5731A3E23 /* LICENSE */,
+				F1282D68798CD2DE4317A18A7AF91892 /* README.md */,
+			);
+			name = Pod;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
-		27BDDD3219EEA74AD387711FE8917F7C /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				509DE96F967E7A47562933F4AF4BA053 /* HBDNavigationBar.h in Headers */,
-				C3FB88FF693D373F82D9CF8FD2DEEB3D /* HBDNavigationController.h in Headers */,
-				8BF942BB86156CEBC1C617587516E144 /* UIViewController+HBD.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		5FDB5855838FAE8A2ABD3017DEC8221D /* Headers */ = {
+		3025FAC0536554336A047E4AAF0FFAE0 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D73B2B10E8DE1580524A196D92BB0E3D /* Headers */ = {
+		313AF8FCBD8099C0E39E4F52B3D606BE /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B0CC0BA6C3FE8E58632752142C09ED7 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44C1E31E5BB4E33824E7536BA03B2D6B /* HBDNavigationBar.h in Headers */,
+				82DB0C63628D456CA1194156B2FF5984 /* HBDNavigationController.h in Headers */,
+				F92A85EF1A2D2C5EC1FF877895478CC1 /* UINavigationController+HBD.h in Headers */,
+				82FE771CBA9151C95E5EBDC06F3E9E59 /* UIViewController+HBD.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -231,11 +238,11 @@
 /* Begin PBXNativeTarget section */
 		1075D76821AB59C63D215759CC7CB0A7 /* HBDNavigationBar */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A7DA7BCD0D506F0AA67D3B082DFE61BF /* Build configuration list for PBXNativeTarget "HBDNavigationBar" */;
+			buildConfigurationList = 2295325766495CB068BEF72ECAACDE60 /* Build configuration list for PBXNativeTarget "HBDNavigationBar" */;
 			buildPhases = (
-				27BDDD3219EEA74AD387711FE8917F7C /* Headers */,
-				8454588A9BF9864C501156C7246A4BB8 /* Sources */,
-				31783269E40ED285492C48BF3842C40C /* Frameworks */,
+				5B0CC0BA6C3FE8E58632752142C09ED7 /* Headers */,
+				83C078A33EFA5CFAD7C45FC2CD6E37E7 /* Sources */,
+				6CDCD08E834B98B616B0F5B7E1DDDE77 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -248,16 +255,16 @@
 		};
 		448E44C176A30038DEF6293723E6FA0B /* Pods-HBDNavigationBar_Example */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 397B33D9C4017497B8D21B0EB2BD7B82 /* Build configuration list for PBXNativeTarget "Pods-HBDNavigationBar_Example" */;
+			buildConfigurationList = 8BF13E9BFAE6FA4AB964CD9A7BFFBA83 /* Build configuration list for PBXNativeTarget "Pods-HBDNavigationBar_Example" */;
 			buildPhases = (
-				5FDB5855838FAE8A2ABD3017DEC8221D /* Headers */,
-				F99CE60FF04452DF9F067D096B787800 /* Sources */,
-				8D8D0D5768EB5795650E8A3A922A3C1F /* Frameworks */,
+				313AF8FCBD8099C0E39E4F52B3D606BE /* Headers */,
+				81A2E7E93F00AD08670DDD492224C592 /* Sources */,
+				B13B43581A7907A4B7E269894DA5AA7E /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				4A58ADA323370EBF3B94304811474CB1 /* PBXTargetDependency */,
+				D3D0207F87ABC325541D28E55566A0C8 /* PBXTargetDependency */,
 			);
 			name = "Pods-HBDNavigationBar_Example";
 			productName = "Pods-HBDNavigationBar_Example";
@@ -266,16 +273,16 @@
 		};
 		DEE56EE42793FEE13226E6C678A975F8 /* Pods-HBDNavigationBar_Tests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 08B9BD21F583A544F6D8C4A078BED712 /* Build configuration list for PBXNativeTarget "Pods-HBDNavigationBar_Tests" */;
+			buildConfigurationList = 04B9DFD2AE36775708FF322D14639E33 /* Build configuration list for PBXNativeTarget "Pods-HBDNavigationBar_Tests" */;
 			buildPhases = (
-				D73B2B10E8DE1580524A196D92BB0E3D /* Headers */,
-				E61C3E7C88752374D4A792CFF7241283 /* Sources */,
-				56A71F38CCB163A2FCBB73E8F6B07247 /* Frameworks */,
+				3025FAC0536554336A047E4AAF0FFAE0 /* Headers */,
+				8A6A0679AA2DE99993CAFAA36182FF91 /* Sources */,
+				5B28513741CECC10E3AF0F2B8E7CE7DB /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				59EF79EF3245C654BAD408C023CF735D /* PBXTargetDependency */,
+				2288EE10B5863849799780A4CB14B987 /* PBXTargetDependency */,
 			);
 			name = "Pods-HBDNavigationBar_Tests";
 			productName = "Pods-HBDNavigationBar_Tests";
@@ -288,8 +295,8 @@
 		BFDFE7DC352907FC980B868725387E98 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 1240;
-				LastUpgradeCheck = 1240;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
 			};
 			buildConfigurationList = 4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -300,6 +307,8 @@
 				en,
 			);
 			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
 			productRefGroup = 46CE9492E0D585CE1EC621B8A8036B2C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -312,193 +321,66 @@
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
-		8454588A9BF9864C501156C7246A4BB8 /* Sources */ = {
+		81A2E7E93F00AD08670DDD492224C592 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EAC75BA58D3D8BE434BD8FEAC50A6083 /* HBDNavigationBar.m in Sources */,
-				B57DA4687FC8D055F27792D7321DF3E7 /* HBDNavigationBar-dummy.m in Sources */,
-				BA06ED49CBBD8135BFC5B7D6D4851989 /* HBDNavigationController.m in Sources */,
-				AAB597E73DE4146E1484BDF1F9E4F430 /* UIViewController+HBD.m in Sources */,
+				F63C07C3259075375E5116905E83BC30 /* Pods-HBDNavigationBar_Example-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E61C3E7C88752374D4A792CFF7241283 /* Sources */ = {
+		83C078A33EFA5CFAD7C45FC2CD6E37E7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				27E27C4D87B64B2456CED128C362500A /* Pods-HBDNavigationBar_Tests-dummy.m in Sources */,
+				896A57FD62890107F9B56314A96597AC /* HBDNavigationBar.m in Sources */,
+				B3AA8BFF05A4A0143A0A215B61CABB72 /* HBDNavigationBar-dummy.m in Sources */,
+				8CB86D5DC1B39D2993A874F067092F81 /* HBDNavigationController.m in Sources */,
+				1FA588FD3D8EF13E5EC81DA24173AA3E /* UINavigationController+HBD.m in Sources */,
+				A724A36B7A779D4A431119C8E8D79EBC /* UIViewController+HBD.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F99CE60FF04452DF9F067D096B787800 /* Sources */ = {
+		8A6A0679AA2DE99993CAFAA36182FF91 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9AD3C67631926420280362CA3BE4E7C8 /* Pods-HBDNavigationBar_Example-dummy.m in Sources */,
+				8799B09499E1437B72F23F0D77DE6CB5 /* Pods-HBDNavigationBar_Tests-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		4A58ADA323370EBF3B94304811474CB1 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = HBDNavigationBar;
-			target = 1075D76821AB59C63D215759CC7CB0A7 /* HBDNavigationBar */;
-			targetProxy = 1AA20A394A3B9311EACB502B2C7DB63A /* PBXContainerItemProxy */;
-		};
-		59EF79EF3245C654BAD408C023CF735D /* PBXTargetDependency */ = {
+		2288EE10B5863849799780A4CB14B987 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = "Pods-HBDNavigationBar_Example";
 			target = 448E44C176A30038DEF6293723E6FA0B /* Pods-HBDNavigationBar_Example */;
-			targetProxy = 415F2405496C33D9CF7506516AB1E968 /* PBXContainerItemProxy */;
+			targetProxy = 37EA5959C16BDAAF4ECA4A6BA414B7ED /* PBXContainerItemProxy */;
+		};
+		D3D0207F87ABC325541D28E55566A0C8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = HBDNavigationBar;
+			target = 1075D76821AB59C63D215759CC7CB0A7 /* HBDNavigationBar */;
+			targetProxy = CDB45988A15265517F2BD90A99D63CE8 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		2D5AFEFF7AADCC8828EDED1F883E1836 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7E6BF2D5DDD8A899175FF3C7E0B6D52D /* Pods-HBDNavigationBar_Tests.debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = amd64;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
-				MACH_O_TYPE = staticlib;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		2FB6E04B5930F4077F6546B9C78B6E6B /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 035DAF5E0261E1C66CB822D7EE45393E /* HBDNavigationBar.release.xcconfig */;
-			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = amd64;
-				GCC_PREFIX_HEADER = "Target Support Files/HBDNavigationBar/HBDNavigationBar-prefix.pch";
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PRIVATE_HEADERS_FOLDER_PATH = "";
-				PRODUCT_MODULE_NAME = HBDNavigationBar;
-				PRODUCT_NAME = HBDNavigationBar;
-				PUBLIC_HEADERS_FOLDER_PATH = "";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		7EE7A78859F657F6BEFC651185B43192 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"POD_CONFIGURATION_RELEASE=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRIP_INSTALLED_PRODUCT = NO;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
-				SYMROOT = "${SRCROOT}/../build";
-			};
-			name = Release;
-		};
-		8EDA6E715BB379708412AC8DC0D4F51E /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0FC3A1AF672B353EC6115D508F6E07D6 /* HBDNavigationBar.debug.xcconfig */;
-			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = amd64;
-				GCC_PREFIX_HEADER = "Target Support Files/HBDNavigationBar/HBDNavigationBar-prefix.pch";
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PRIVATE_HEADERS_FOLDER_PATH = "";
-				PRODUCT_MODULE_NAME = HBDNavigationBar;
-				PRODUCT_NAME = HBDNavigationBar;
-				PUBLIC_HEADERS_FOLDER_PATH = "";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		99183F12511CF0BAE50933F0BF915775 /* Release */ = {
+		1ECF6D5E1DC8E25A3CF52DBDF0332296 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D9D655DBA65BE9BCE7572FC7A768FFBF /* Pods-HBDNavigationBar_Tests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = amd64;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MACH_O_TYPE = staticlib;
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
@@ -511,17 +393,49 @@
 			};
 			name = Release;
 		};
-		C88D27E783EEF547833B6F914D9CAFF5 /* Release */ = {
+		67235667F1CAFC4DDB164F76DFEEB47D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A0876E8E401E9B90DA4B41C645C37C66 /* HBDNavigationBar.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = amd64;
+				GCC_PREFIX_HEADER = "Target Support Files/HBDNavigationBar/HBDNavigationBar-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PRIVATE_HEADERS_FOLDER_PATH = "";
+				PRODUCT_MODULE_NAME = HBDNavigationBar;
+				PRODUCT_NAME = HBDNavigationBar;
+				PUBLIC_HEADERS_FOLDER_PATH = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6855FD06F86AF969A1494751BC2EA353 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = FC3F4781CB6E0F1003784ADF2A2ECA89 /* Pods-HBDNavigationBar_Example.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = amd64;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MACH_O_TYPE = staticlib;
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
@@ -534,7 +448,7 @@
 			};
 			name = Release;
 		};
-		D299434AB35E7FD6F7921C8EF24742FF /* Debug */ = {
+		90D4D09BCB6A4660E43ACBE9ECB6FE9A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -587,7 +501,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -600,17 +514,82 @@
 			};
 			name = Debug;
 		};
-		EFB4947E576F46AA1F161D5BAEC5D0B3 /* Debug */ = {
+		9553C89E183877A5CB2F3C6801BEC129 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A97F9FD05DF3A863A9521942ED3E8565 /* Pods-HBDNavigationBar_Example.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_RELEASE=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Release;
+		};
+		9DF4CF42C48C9AC8D0D460E40739A900 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E6BF2D5DDD8A899175FF3C7E0B6D52D /* Pods-HBDNavigationBar_Tests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = amd64;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MACH_O_TYPE = staticlib;
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
@@ -622,23 +601,78 @@
 			};
 			name = Debug;
 		};
+		BFB95EE7C5D98F3836687EF4B8DEB7FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A97F9FD05DF3A863A9521942ED3E8565 /* Pods-HBDNavigationBar_Example.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = amd64;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MACH_O_TYPE = staticlib;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FD1D72417393DF4226CA1EC8221CB9FB /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C66E73A6D3C59AD5C0920A860E580F70 /* HBDNavigationBar.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = amd64;
+				GCC_PREFIX_HEADER = "Target Support Files/HBDNavigationBar/HBDNavigationBar-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PRIVATE_HEADERS_FOLDER_PATH = "";
+				PRODUCT_MODULE_NAME = HBDNavigationBar;
+				PRODUCT_NAME = HBDNavigationBar;
+				PUBLIC_HEADERS_FOLDER_PATH = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		08B9BD21F583A544F6D8C4A078BED712 /* Build configuration list for PBXNativeTarget "Pods-HBDNavigationBar_Tests" */ = {
+		04B9DFD2AE36775708FF322D14639E33 /* Build configuration list for PBXNativeTarget "Pods-HBDNavigationBar_Tests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				2D5AFEFF7AADCC8828EDED1F883E1836 /* Debug */,
-				99183F12511CF0BAE50933F0BF915775 /* Release */,
+				9DF4CF42C48C9AC8D0D460E40739A900 /* Debug */,
+				1ECF6D5E1DC8E25A3CF52DBDF0332296 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		397B33D9C4017497B8D21B0EB2BD7B82 /* Build configuration list for PBXNativeTarget "Pods-HBDNavigationBar_Example" */ = {
+		2295325766495CB068BEF72ECAACDE60 /* Build configuration list for PBXNativeTarget "HBDNavigationBar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				EFB4947E576F46AA1F161D5BAEC5D0B3 /* Debug */,
-				C88D27E783EEF547833B6F914D9CAFF5 /* Release */,
+				67235667F1CAFC4DDB164F76DFEEB47D /* Debug */,
+				FD1D72417393DF4226CA1EC8221CB9FB /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -646,17 +680,17 @@
 		4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				D299434AB35E7FD6F7921C8EF24742FF /* Debug */,
-				7EE7A78859F657F6BEFC651185B43192 /* Release */,
+				90D4D09BCB6A4660E43ACBE9ECB6FE9A /* Debug */,
+				9553C89E183877A5CB2F3C6801BEC129 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A7DA7BCD0D506F0AA67D3B082DFE61BF /* Build configuration list for PBXNativeTarget "HBDNavigationBar" */ = {
+		8BF13E9BFAE6FA4AB964CD9A7BFFBA83 /* Build configuration list for PBXNativeTarget "Pods-HBDNavigationBar_Example" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8EDA6E715BB379708412AC8DC0D4F51E /* Debug */,
-				2FB6E04B5930F4077F6546B9C78B6E6B /* Release */,
+				BFB95EE7C5D98F3836687EF4B8DEB7FE /* Debug */,
+				6855FD06F86AF969A1494751BC2EA353 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

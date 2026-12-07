@@ -8,18 +8,29 @@
 #import "HBDNavigationController.h"
 #import "UIViewController+HBD.h"
 #import "HBDNavigationBar.h"
+#import <objc/runtime.h>
 
 static CGFloat HBDHairlineWidthForView(UIView *view) {
-    if (@available(iOS 13.0, *)) {
-        UIScreen *screen = view.window.windowScene.screen;
-        if (screen.scale > 0) {
-            return 1.f / screen.scale;
-        }
-    }
     if (view.traitCollection.displayScale > 0) {
         return 1.f / view.traitCollection.displayScale;
     }
     return 1.f;
+}
+
+static void HBDUpdateHiddenBarInset(UIViewController *vc, UIView *navigationBar) {
+    if (!vc) {
+        return;
+    }
+
+    static char insetKey;
+    CGFloat previousInset = [objc_getAssociatedObject(vc, &insetKey) doubleValue];
+    CGFloat inset = vc.hbd_barHidden && !navigationBar.hidden ? CGRectGetHeight(navigationBar.bounds) : 0;
+    if (inset != previousInset) {
+        UIEdgeInsets insets = vc.additionalSafeAreaInsets;
+        insets.top += previousInset - inset;
+        vc.additionalSafeAreaInsets = insets;
+        objc_setAssociatedObject(vc, &insetKey, inset ? @(inset) : nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
 }
 
 BOOL isImageEqual(UIImage *image1, UIImage *image2) {
@@ -94,14 +105,6 @@ void adjustLayout(UIViewController *vc) {
     } else {
         vc.edgesForExtendedLayout &= ~UIRectEdgeTop;
     }
-
-    if (vc.hbd_barHidden) {
-        if (@available(iOS 11.0, *)) {
-            UIEdgeInsets insets = vc.additionalSafeAreaInsets;
-            CGFloat height = vc.navigationController.navigationBar.bounds.size.height;
-            vc.additionalSafeAreaInsets = UIEdgeInsetsMake(-height + insets.top, insets.left, insets.bottom, insets.right);
-        }
-    }
 }
 
 UIColor *blendColor(UIColor *from, UIColor *to, CGFloat percent) {
@@ -138,6 +141,7 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 
 @property(nonatomic, weak) id <UINavigationControllerDelegate> navDelegate;
 @property(nonatomic, weak, readonly) HBDNavigationController *nav;
+@property(nonatomic, weak) id <UIGestureRecognizerDelegate, HBDNavigationTransitionProtocol> systemPopTarget;
 @property(nonatomic, assign) UIEdgeInsets hbd_savedAdditionalSafeAreaInsetsForTo;
 @property(nonatomic, assign) BOOL hbd_didCompensateSafeAreaForTo;
 @property(nonatomic, assign) UIEdgeInsets hbd_savedAdditionalSafeAreaInsetsForFrom;
@@ -177,6 +181,8 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 
 - (void)clearFake;
 
+- (CGRect)fakeBarFrameInView:(UIView *)view;
+
 - (void)resetSubviewsInNavBar:(UINavigationBar *)navBar;
 
 - (UIGestureRecognizer *)superInteractivePopGestureRecognizer;
@@ -191,8 +197,14 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
         self.edges = UIRectEdgeLeft;
         self.delegate = self;
         [self addTarget:self action:@selector(handleNavigationTransition:)];
-        [nav.view addGestureRecognizer:self];
-        [nav superInteractivePopGestureRecognizer].enabled = NO;
+        UIGestureRecognizer *systemGesture = [nav superInteractivePopGestureRecognizer];
+        self.systemPopTarget = (id <UIGestureRecognizerDelegate, HBDNavigationTransitionProtocol>)systemGesture.delegate;
+        if (@available(iOS 27.0, *)) {
+            systemGesture.delegate = self;
+        } else {
+            [nav.view addGestureRecognizer:self];
+            systemGesture.enabled = NO;
+        }
     }
     return self;
 }
@@ -209,13 +221,17 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
         // 先判断hbd_swipeBackEnabled再判断hbd_backInteractive，
         // 可以解决当用户已经将hbd_swipeBackEnabled设置为NO时，并且重写了hbd_backInteractive的getter方法，用手势返回时，先调用hbd_backInteractive的getter方法的问题
         // 应该是已经将hbd_swipeBackEnabled设置为NO后，用户再进行侧滑手势时，不触发任何操作。
-        return topVC.hbd_swipeBackEnabled && topVC.hbd_backInteractive;
+        if (topVC.hbd_swipeBackEnabled && topVC.hbd_backInteractive) {
+            return gestureRecognizer != [nav superInteractivePopGestureRecognizer]
+                || ![self.systemPopTarget respondsToSelector:_cmd]
+                || [self.systemPopTarget gestureRecognizerShouldBegin:gestureRecognizer];
+        }
     }
     return NO;
 }
 
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer shouldBeRequiredToFailByGestureRecognizer:(UIGestureRecognizer *)otherGestureRecognizer API_AVAILABLE(ios(7.0)) {
-    if (gestureRecognizer == self.nav.interactivePopGestureRecognizer) {
+    if (gestureRecognizer == self && gestureRecognizer == self.nav.interactivePopGestureRecognizer) {
         return YES;
     }
     return NO;
@@ -256,7 +272,7 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
     }
 
     if (![self.navDelegate respondsToSelector:@selector(navigationController:interactionControllerForAnimationController:)]) {
-        id <HBDNavigationTransitionProtocol> target = (id <HBDNavigationTransitionProtocol>) [nav superInteractivePopGestureRecognizer].delegate;
+        id <HBDNavigationTransitionProtocol> target = self.systemPopTarget;
         if ([target respondsToSelector:@selector(handleNavigationTransition:)]) {
             [target handleNavigationTransition:pan];
         }
@@ -284,6 +300,7 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
     }
 
     HBDNavigationController *nav = self.nav;
+    HBDUpdateHiddenBarInset(viewController, nav.navigationBar);
     id <UIViewControllerTransitionCoordinator> coordinator = nav.transitionCoordinator;
     if (coordinator) {
         [self showViewController:viewController withCoordinator:coordinator];
@@ -398,16 +415,7 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
             }
         } else {
             [self.nav updateNavigationBarForViewController:viewController];
-            if (@available(iOS 13.0, *)) {
-                if (to == viewController) {
-                    self.nav.navigationBar.scrollEdgeAppearance.backgroundColor = viewController.hbd_computedBarTintColor;
-                    self.nav.navigationBar.scrollEdgeAppearance.backgroundImage = viewController.hbd_computedBarImage;
-                    self.nav.navigationBar.standardAppearance.backgroundColor = viewController.hbd_computedBarTintColor;
-                    self.nav.navigationBar.standardAppearance.backgroundImage = viewController.hbd_computedBarImage;
-                }
-            }
         }
-
         if (shouldAnimateTabBar) {
             [self animateTabBarForTransitionFrom:from to:to];
         }
@@ -422,14 +430,6 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
             // `to` != `viewController` when present
             [self.nav updateNavigationBarForViewController:viewController];
         }
-
-        if (@available(iOS 13.0, *)) {
-            self.nav.navigationBar.scrollEdgeAppearance.backgroundColor = UIColor.clearColor;
-            self.nav.navigationBar.scrollEdgeAppearance.backgroundImage = nil;
-            self.nav.navigationBar.standardAppearance.backgroundColor = UIColor.clearColor;
-            self.nav.navigationBar.standardAppearance.backgroundImage = nil;
-        }
-
         if (shouldAnimateTabBar) {
             [self completeTabBarTransitionFrom:from to:to cancelled:context.isCancelled];
         }
@@ -509,11 +509,13 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 }
 
 - (void)hbd_compensateSafeAreaForViewController:(UIViewController *)vc expectedTopInset:(CGFloat)expectedTopInset isToVC:(BOOL)isToVC {
-    if (vc.isViewLoaded) {
-        [vc.view layoutIfNeeded];
+    if (vc.hbd_barHidden || !vc.isViewLoaded || !vc.view.superview) {
+        return;
     }
+    [vc.view layoutIfNeeded];
     if (@available(iOS 11.0, *)) {
-        CGFloat systemTop = vc.isViewLoaded ? vc.view.safeAreaInsets.top : 0;
+        CGRect safeArea = [vc.view convertRect:vc.view.safeAreaLayoutGuide.layoutFrame toView:self.nav.view];
+        CGFloat systemTop = CGRectGetMinY(safeArea);
         CGFloat compensate = expectedTopInset > systemTop ? (expectedTopInset - systemTop) : 0;
         if (isToVC) {
             self.hbd_savedAdditionalSafeAreaInsetsForTo = vc.additionalSafeAreaInsets;
@@ -573,6 +575,9 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 }
 
 - (UIGestureRecognizer *)interactivePopGestureRecognizer {
+    if (@available(iOS 27.0, *)) {
+        return [super interactivePopGestureRecognizer];
+    }
     return self.delegateProxy;
 }
 
@@ -597,15 +602,17 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
     [self.navigationBar setTranslucent:YES];
     [self.navigationBar setShadowImage:[UINavigationBar appearance].shadowImage];
 
-    if (@available(iOS 13.0, *)) {
-        UINavigationBarAppearance *scrollEdgeAppearance = [[UINavigationBarAppearance alloc] init];
-        [scrollEdgeAppearance configureWithTransparentBackground];
-        // scrollEdgeAppearance.backgroundEffect = nil;
-        scrollEdgeAppearance.backgroundColor = UIColor.clearColor;
-        scrollEdgeAppearance.shadowColor = UIColor.clearColor;
-        [scrollEdgeAppearance setBackIndicatorImage:[UINavigationBar appearance].backIndicatorImage transitionMaskImage:[UINavigationBar appearance].backIndicatorTransitionMaskImage];
-        self.navigationBar.scrollEdgeAppearance = scrollEdgeAppearance;
-        self.navigationBar.standardAppearance = [scrollEdgeAppearance copy];
+    UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
+    [appearance configureWithTransparentBackground];
+    [appearance setBackIndicatorImage:[UINavigationBar appearance].backIndicatorImage transitionMaskImage:[UINavigationBar appearance].backIndicatorTransitionMaskImage];
+    self.navigationBar.standardAppearance = appearance;
+    self.navigationBar.scrollEdgeAppearance = appearance;
+    self.navigationBar.compactAppearance = appearance;
+    self.navigationBar.compactScrollEdgeAppearance = appearance;
+
+    if (@available(iOS 26.0, *)) {
+        // Keep HBD's edge gesture and its per-screen enablement rules.
+        self.interactiveContentPopGestureRecognizer.enabled = NO;
     }
 
     self.delegateProxy = [[HBDNavigationControllerDelegate alloc] initWithNavigationController:self];
@@ -618,6 +625,26 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
     id <UIViewControllerTransitionCoordinator> coordinator = self.transitionCoordinator;
     if (!coordinator) {
         [self updateNavigationBarForViewController:self.topViewController];
+    }
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    if (!self.transitionCoordinator) {
+        HBDUpdateHiddenBarInset(self.topViewController, self.navigationBar);
+    }
+
+    if (_fromFakeBar.superview) {
+        CGRect frame = [self fakeBarFrameInView:_fromFakeBar.superview];
+        _fromFakeBar.frame = frame;
+        _fromFakeImageView.frame = frame;
+        _fromFakeShadow.frame = [self fakeShadowFrameWithBarFrame:frame];
+    }
+    if (_toFakeBar.superview) {
+        CGRect frame = [self fakeBarFrameInView:_toFakeBar.superview];
+        _toFakeBar.frame = frame;
+        _toFakeImageView.frame = frame;
+        _toFakeShadow.frame = [self fakeShadowFrameWithBarFrame:frame];
     }
 }
 
@@ -689,6 +716,7 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 }
 
 - (void)updateNavigationBarForViewController:(UIViewController *)vc {
+    HBDUpdateHiddenBarInset(vc, self.navigationBar);
     [self updateNavigationBarStyleForViewController:vc];
     [self updateNavigationBarAlphaForViewController:vc];
     [self updateNavigationBarBackgroundForViewController:vc];
@@ -703,10 +731,10 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
     self.navigationBar.tintColor = vc.hbd_tintColor;
     self.navigationBar.titleTextAttributes = vc.hbd_titleTextAttributes;
     [self.navigationBar hbd_setContentHidden:vc.hbd_barHidden];
-    if (@available(iOS 13.0, *)) {
-        self.navigationBar.scrollEdgeAppearance.titleTextAttributes = vc.hbd_titleTextAttributes;
-        self.navigationBar.standardAppearance.titleTextAttributes = vc.hbd_titleTextAttributes;
-    }
+    self.navigationBar.standardAppearance.titleTextAttributes = vc.hbd_titleTextAttributes;
+    self.navigationBar.scrollEdgeAppearance.titleTextAttributes = vc.hbd_titleTextAttributes;
+    self.navigationBar.compactAppearance.titleTextAttributes = vc.hbd_titleTextAttributes;
+    self.navigationBar.compactScrollEdgeAppearance.titleTextAttributes = vc.hbd_titleTextAttributes;
 }
 
 - (void)updateNavigationBarAlphaForViewController:(UIViewController *)vc {
@@ -718,12 +746,6 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
         self.navigationBar.backgroundImageView.alpha = 0;
     }
 
-    if (vc.hbd_barAlpha == 0) {
-        self.navigationBar.hbd_backgroundView.layer.mask = [CALayer new];
-    } else {
-        self.navigationBar.hbd_backgroundView.layer.mask = nil;
-    }
-
     self.navigationBar.shadowImageView.alpha = vc.hbd_computedBarShadowAlpha;
 }
 
@@ -733,29 +755,26 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 }
 
 - (void)showFakeBarFrom:(UIViewController *)from to:(UIViewController *_Nonnull)to {
-    [UIView setAnimationsEnabled:NO];
-    self.navigationBar.fakeView.alpha = 0;
-    self.navigationBar.shadowImageView.alpha = 0;
-    self.navigationBar.backgroundImageView.alpha = 0;
-    [self showFakeBarFrom:from];
-    [self showFakeBarTo:to];
-    [UIView setAnimationsEnabled:YES];
+    [UIView performWithoutAnimation:^{
+        self.navigationBar.fakeView.alpha = 0;
+        self.navigationBar.shadowImageView.alpha = 0;
+        self.navigationBar.backgroundImageView.alpha = 0;
+        [self showFakeBarFrom:from];
+        [self showFakeBarTo:to];
+    }];
 }
 
 - (void)showFakeBarFrom:(UIViewController *)from {
     self.fromFakeImageView.image = from.hbd_computedBarImage;
     self.fromFakeImageView.alpha = from.hbd_barAlpha;
-    self.fromFakeImageView.frame = [self fakeBarFrameForViewController:from];
+    CGRect frame = [self fakeBarFrameInView:from.view];
+    self.fromFakeImageView.frame = frame;
     [from.view addSubview:self.fromFakeImageView];
 
-    self.fromFakeBar.subviews.lastObject.backgroundColor = from.hbd_computedBarTintColor;
+    self.fromFakeBar.contentView.backgroundColor = from.hbd_computedBarTintColor;
     self.fromFakeBar.alpha = from.hbd_computedBarImage ? 0 : from.hbd_barAlpha;
 
-    if (from.hbd_barAlpha == 0 || from.hbd_computedBarImage) {
-        self.fromFakeBar.subviews.lastObject.layer.mask = [CALayer new];
-    }
-
-    self.fromFakeBar.frame = [self fakeBarFrameForViewController:from];
+    self.fromFakeBar.frame = frame;
     [from.view addSubview:self.fromFakeBar];
 
     self.fromFakeShadow.alpha = from.hbd_computedBarShadowAlpha;
@@ -766,17 +785,13 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 - (void)showFakeBarTo:(UIViewController *_Nonnull)to {
     self.toFakeImageView.image = to.hbd_computedBarImage;
     self.toFakeImageView.alpha = to.hbd_barAlpha;
-    self.toFakeImageView.frame = [self fakeBarFrameForViewController:to];
+    CGRect frame = [self fakeBarFrameInView:to.view];
+    self.toFakeImageView.frame = frame;
     [to.view addSubview:self.toFakeImageView];
 
-    self.toFakeBar.subviews.lastObject.backgroundColor = to.hbd_computedBarTintColor;
+    self.toFakeBar.contentView.backgroundColor = to.hbd_computedBarTintColor;
     self.toFakeBar.alpha = to.hbd_computedBarImage ? 0 : to.hbd_barAlpha;
-    if (to.hbd_barAlpha == 0 || to.hbd_computedBarImage) {
-        self.toFakeBar.subviews.lastObject.layer.mask = [CALayer new];
-    } else {
-        self.toFakeBar.subviews.lastObject.layer.mask = nil;
-    }
-    self.toFakeBar.frame = [self fakeBarFrameForViewController:to];
+    self.toFakeBar.frame = frame;
     [to.view addSubview:self.toFakeBar];
 
     self.toFakeShadow.alpha = to.hbd_computedBarShadowAlpha;
@@ -843,13 +858,13 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
     _toFakeImageView = nil;
 }
 
-- (CGRect)fakeBarFrameForViewController:(UIViewController *)vc {
-    CGFloat height = self.navigationBar.frame.size.height + self.navigationBar.frame.origin.y;
-    if (vc.view.frame.size.height == self.view.frame.size.height) {
-        return CGRectMake(0, 0, self.navigationBar.frame.size.width, height);
-    }else{
-        return CGRectMake(0, -height, self.navigationBar.frame.size.width, height);
-    }
+- (CGRect)fakeBarFrameInView:(UIView *)view {
+    UIView *background = self.navigationBar.hbd_backgroundView;
+    CGRect frame = [background convertRect:background.bounds toView:view.superview ? view : self.view];
+    // Each overlay follows its own page horizontally during the transition.
+    frame.origin.x = CGRectGetMinX(view.bounds);
+    frame.size.width = CGRectGetWidth(view.bounds);
+    return frame;
 }
 
 - (CGRect)fakeShadowFrameWithBarFrame:(CGRect)frame {

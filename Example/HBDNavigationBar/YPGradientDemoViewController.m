@@ -35,11 +35,7 @@
 
     tableView.delegate = self;
     tableView.dataSource = self;
-    if (@available(iOS 11, *)) {
-        tableView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
-    } else {
-        self.automaticallyAdjustsScrollViewInsets = NO;
-    }
+    tableView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
 
     NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"lakeside_sunset" ofType:@"png"];
     UIImage *headerImage = [UIImage imageWithContentsOfFile:imagePath];
@@ -63,22 +59,18 @@
     CGFloat width = CGRectGetWidth(self.view.bounds);
     UIImage *headerImage = headerView.image;
     CGFloat imageHeight = headerImage.size.height / headerImage.size.width * width;
-    CGRect headerFrame = headerView.frame;
-
-    if (tableView.contentInset.top == 0) {
-        UIEdgeInsets inset = UIEdgeInsetsZero;
-        if (@available(iOS 11, *)) {
-            inset.bottom = self.view.safeAreaInsets.bottom;
-        }
-        tableView.scrollIndicatorInsets = inset;
-        inset.top = imageHeight;
-        tableView.contentInset = inset;
-        tableView.contentOffset = CGPointMake(0, -inset.top);
+    UIEdgeInsets safeArea = self.view.safeAreaInsets;
+    tableView.verticalScrollIndicatorInsets = safeArea;
+    UIEdgeInsets oldInsets = tableView.contentInset;
+    UIEdgeInsets insets = UIEdgeInsetsMake(imageHeight, safeArea.left, safeArea.bottom, safeArea.right);
+    if (!UIEdgeInsetsEqualToEdgeInsets(insets, oldInsets)) {
+        CGPoint offset = tableView.contentOffset;
+        offset.x += oldInsets.left - insets.left;
+        offset.y += oldInsets.top - insets.top;
+        tableView.contentInset = insets;
+        tableView.contentOffset = offset;
     }
-
-    if (CGRectGetHeight(headerFrame) != imageHeight) {
-        headerView.frame = [self headerImageFrame];
-    }
+    headerView.frame = [self headerImageFrame];
 }
 
 - (CGRect)headerImageFrame {
@@ -131,12 +123,7 @@
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
-    CGFloat headerHeight = CGRectGetHeight(self.headerView.frame);
-    if (@available(iOS 11, *)) {
-        headerHeight -= self.view.safeAreaInsets.top;
-    } else {
-        headerHeight -= [self.topLayoutGuide length];
-    }
+    CGFloat headerHeight = MAX(1, scrollView.contentInset.top - self.view.safeAreaInsets.top);
 
     CGFloat progress = scrollView.contentOffset.y + scrollView.contentInset.top;
     CGFloat gradientProgress = MIN(1, MAX(0, progress / headerHeight));

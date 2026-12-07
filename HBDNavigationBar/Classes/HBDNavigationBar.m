@@ -9,12 +9,6 @@
 #import <objc/runtime.h>
 
 static CGFloat HBDHairlineWidthForView(UIView *view) {
-    if (@available(iOS 13.0, *)) {
-        UIScreen *screen = view.window.windowScene.screen;
-        if (screen.scale > 0) {
-            return 1.f / screen.scale;
-        }
-    }
     if (view.traitCollection.displayScale > 0) {
         return 1.f / view.traitCollection.displayScale;
     }
@@ -58,13 +52,14 @@ static void hbd_exchangeImplementations(Class class, SEL originalSelector, SEL s
 @property(nonatomic, strong, readwrite) UIImageView *shadowImageView;
 @property(nonatomic, strong, readwrite) UIVisualEffectView *fakeView;
 @property(nonatomic, strong, readwrite) UIImageView *backgroundImageView;
+@property(nonatomic, assign) BOOL hbd_contentHidden;
 
 @end
 
 @implementation HBDNavigationBar
 
 - (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event {
-    if (!self.isUserInteractionEnabled || self.isHidden || self.alpha < 0.01) {
+    if (self.hbd_contentHidden || !self.isUserInteractionEnabled || self.isHidden || self.alpha < 0.01) {
         return nil;
     }
 
@@ -87,24 +82,21 @@ static void hbd_exchangeImplementations(Class class, SEL originalSelector, SEL s
 
 - (void)layoutSubviews {
     [super layoutSubviews];
-    CGFloat hairlineWidth = HBDHairlineWidthForView(self);
-    self.fakeView.frame = self.fakeView.superview.bounds;
-    self.backgroundImageView.frame = self.backgroundImageView.superview.bounds;
-    self.shadowImageView.frame = CGRectMake(0, CGRectGetHeight(self.shadowImageView.superview.bounds) - hairlineWidth, CGRectGetWidth(self.shadowImageView.superview.bounds), hairlineWidth);
+    [self makeSureFakeView];
+    if (self.hbd_contentHidden) {
+        [self hbd_setContentHidden:YES];
+    }
 }
 
 - (void)setBarTintColor:(UIColor *)barTintColor {
-    self.fakeView.subviews.lastObject.backgroundColor = barTintColor;
-    [self makeSureFakeView];
+    self.fakeView.contentView.backgroundColor = barTintColor;
 }
 
 - (UIVisualEffectView *)fakeView {
     if (!_fakeView) {
-        [super setBackgroundImage:[UIImage new] forBarMetrics:UIBarMetricsDefault];
         _fakeView = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleLight]];
         _fakeView.userInteractionEnabled = NO;
-        _fakeView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-        [[self.subviews firstObject] insertSubview:_fakeView atIndex:0];
+        [self setNeedsLayout];
     }
     return _fakeView;
 }
@@ -115,19 +107,20 @@ static void hbd_exchangeImplementations(Class class, SEL originalSelector, SEL s
         _backgroundImageView.userInteractionEnabled = NO;
         _backgroundImageView.contentScaleFactor = 1;
         _backgroundImageView.contentMode = UIViewContentModeScaleToFill;
-        _backgroundImageView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-        [[self.subviews firstObject] insertSubview:_backgroundImageView aboveSubview:self.fakeView];
+        [self setNeedsLayout];
     }
     return _backgroundImageView;
 }
 
 - (UILabel *)backButtonLabel {
-    if (@available(iOS 11, *)); else return nil;
+    if (@available(iOS 26.0, *)) {
+        return nil;
+    }
     UIView *navigationBarContentView = [self hbd_contentView];
     __block UILabel *backButtonLabel = nil;
     [navigationBarContentView.subviews enumerateObjectsWithOptions:NSEnumerationReverse usingBlock:^(__kindof UIView *_Nonnull subview, NSUInteger idx, BOOL *_Nonnull stop) {
         if ([subview isKindOfClass:NSClassFromString(@"_UIButtonBarButton")]) {
-            UIButton *titleButton = (UIButton *) [self getViewFromContext:subview withKeyPath:@"visualProvider.titleButton"];
+            UIButton *titleButton = [subview valueForKeyPath:@"visualProvider.titleButton"];
             backButtonLabel = titleButton.titleLabel;
             *stop = YES;
         }
@@ -136,19 +129,15 @@ static void hbd_exchangeImplementations(Class class, SEL originalSelector, SEL s
 }
 
 - (void)hbd_setContentHidden:(BOOL)hidden {
+    self.hbd_contentHidden = hidden;
     UIView *contentView = [self hbd_contentView];
     contentView.alpha = hidden ? 0.0 : 1.0;
 }
 
 - (UIView *)hbd_contentView {
-    UIView *contentView = [self getViewFromContext:self withKeyPath:@"visualProvider.contentView"];
-    if (contentView) {
-        return contentView;
-    }
-
     for (UIView *subview in self.subviews) {
         NSString *viewName = NSStringFromClass(subview.class);
-        if ([viewName containsString:@"ContentView"]) {
+        if ([viewName hasSuffix:@"NavigationBarContentView"]) {
             return subview;
         }
     }
@@ -158,11 +147,15 @@ static void hbd_exchangeImplementations(Class class, SEL originalSelector, SEL s
 
 - (void)setBackgroundImage:(UIImage *)backgroundImage forBarMetrics:(UIBarMetrics)barMetrics {
     self.backgroundImageView.image = backgroundImage;
-    [self makeSureFakeView];
 }
 
 - (UIView *)hbd_backgroundView {
-    return [self getViewFromContext:self withKeyPath:@"_backgroundView"];
+    for (UIView *subview in self.subviews) {
+        if ([NSStringFromClass(subview.class) hasSuffix:@"BarBackground"]) {
+            return subview;
+        }
+    }
+    return self;
 }
 
 - (void)setTranslucent:(BOOL)translucent {
@@ -181,99 +174,29 @@ static void hbd_exchangeImplementations(Class class, SEL originalSelector, SEL s
 
 - (UIImageView *)shadowImageView {
     if (!_shadowImageView) {
-        [super setShadowImage:[UIImage new]];
         _shadowImageView = [[UIImageView alloc] init];
         _shadowImageView.userInteractionEnabled = NO;
         _shadowImageView.contentScaleFactor = 1;
         _shadowImageView.layer.allowsEdgeAntialiasing = YES;
-        [[self.subviews firstObject] insertSubview:_shadowImageView aboveSubview:self.backgroundImageView];
+        [self setNeedsLayout];
     }
     return _shadowImageView;
 }
 
 - (void)makeSureFakeView {
-    [UIView setAnimationsEnabled:NO];
-    if (!self.fakeView.superview) {
-        [[self.subviews firstObject] insertSubview:_fakeView atIndex:0];
-        self.fakeView.frame = self.fakeView.superview.bounds;
-
+    UIView *background = self.hbd_backgroundView;
+    if (self.fakeView.superview != background) {
+        [background insertSubview:self.fakeView atIndex:0];
+        [background insertSubview:self.backgroundImageView aboveSubview:self.fakeView];
+        [background insertSubview:self.shadowImageView aboveSubview:self.backgroundImageView];
     }
 
-    if (!self.shadowImageView.superview) {
-        [[self.subviews firstObject] insertSubview:_shadowImageView aboveSubview:self.backgroundImageView];
-        CGFloat hairlineWidth = HBDHairlineWidthForView(self);
-        self.shadowImageView.frame = CGRectMake(0, CGRectGetHeight(self.shadowImageView.superview.bounds) - hairlineWidth, CGRectGetWidth(self.shadowImageView.superview.bounds), hairlineWidth);
-    }
-
-    if (!self.backgroundImageView.superview) {
-        [[self.subviews firstObject] insertSubview:_backgroundImageView aboveSubview:self.fakeView];
-        self.backgroundImageView.frame = self.backgroundImageView.superview.bounds;
-    }
-    [UIView setAnimationsEnabled:YES];
-}
-
-// 兼容 iOS26
-- (UIView *)getViewFromContext:(id)context withKeyPath:(NSString *)keyPath {
-    if (!context || !keyPath) {
-        return nil;
-    }
-
-    if (@available(iOS 26.0, *)) {
-        // 如果 context 是 UIView，先尝试通过遍历 subviews 查找包含 "ContentView" 的视图
-        if ([context isKindOfClass:[UIView class]]) {
-            UIView *view = (UIView *)context;
-            __block UIView *contentView = nil;
-
-            // 使用标准的 enumerateObjectsUsingBlock 替代 qmui_firstMatchWithBlock
-            [view.subviews enumerateObjectsUsingBlock:^(__kindof UIView * _Nonnull item, NSUInteger idx, BOOL * _Nonnull stop) {
-                if ([NSStringFromClass(item.class) containsString:@"ContentView"]) {
-                    contentView = item;
-                    *stop = YES;
-                }
-            }];
-
-            if (contentView) return contentView;
-        }
-
-        // Xcode 26 编译在 iOS 26 上时，无法用以前的 KVC 方式获取 contentView，所以改为通过 Ivar 获取
-        // 解析 keyPath，获取 provider key（例如从 "visualProvider.contentView" 中获取 "visualProvider"）
-        NSArray *components = [keyPath componentsSeparatedByString:@"."];
-        if (components.count > 0) {
-            NSString *providerKey = components.firstObject;
-            NSObject *provider = [context valueForKey:providerKey];
-
-            if (provider && components.count > 1) {
-                NSString *targetKey = components.lastObject;
-                __block UIView *result = nil;
-
-                // 使用 Runtime API 直接获取 Ivar 列表，替代 qmui_enumrateIvarsUsingBlock
-                unsigned int ivarCount = 0;
-                Ivar *ivars = class_copyIvarList([provider class], &ivarCount);
-
-                if (ivars) {
-                    for (unsigned int i = 0; i < ivarCount && !result; i++) {
-                        Ivar ivar = ivars[i];
-                        const char *ivarName = ivar_getName(ivar);
-
-                        if (ivarName) {
-                            NSString *ivarNameString = [NSString stringWithUTF8String:ivarName];
-                            // 检查 ivar 名称是否包含 targetKey
-                            if ([ivarNameString containsString:targetKey]) {
-                                // 直接使用 object_getIvar 获取 Ivar 值，替代 getObjectIvarValue
-                                result = object_getIvar(provider, ivar);
-                            }
-                        }
-                    }
-                    free(ivars);
-                }
-
-                return result;
-            }
-        }
-    }
-
-    // 在 iOS 26.0 以下，直接通过 KVC 获取
-    return [context valueForKeyPath:keyPath];
+    CGRect bounds = background.bounds;
+    self.fakeView.frame = bounds;
+    self.backgroundImageView.frame = bounds;
+    CGFloat hairlineWidth = HBDHairlineWidthForView(self);
+    self.shadowImageView.frame = CGRectMake(CGRectGetMinX(bounds), CGRectGetMaxY(bounds) - hairlineWidth,
+                                            CGRectGetWidth(bounds), hairlineWidth);
 }
 
 @end

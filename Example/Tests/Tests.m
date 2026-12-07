@@ -7,6 +7,9 @@
 //
 
 @import XCTest;
+#import <HBDNavigationBar/HBDNavigationBar.h>
+#import <HBDNavigationBar/HBDNavigationController.h>
+#import <HBDNavigationBar/UIViewController+HBD.h>
 
 @interface Tests : XCTestCase
 
@@ -14,21 +17,44 @@
 
 @implementation Tests
 
-- (void)setUp
-{
-    [super setUp];
-    // Put setup code here. This method is called before the invocation of each test method in the class.
+- (void)testBackgroundFollowsNavigationBarBounds {
+    HBDNavigationBar *bar = [[HBDNavigationBar alloc] initWithFrame:CGRectMake(0, 0, 466, 56)];
+    UIImage *image = [UIImage systemImageNamed:@"circle.fill"];
+    [bar setBackgroundImage:image forBarMetrics:UIBarMetricsDefault];
+
+    for (NSNumber *width in @[@466, @669]) {
+        bar.bounds = CGRectMake(0, 0, width.doubleValue, 56);
+        [bar setNeedsLayout];
+        [bar layoutIfNeeded];
+        UIView *background = bar.hbd_backgroundView;
+        XCTAssertEqual(bar.backgroundImageView.superview, background);
+        XCTAssertEqual(bar.backgroundImageView.image, image);
+        XCTAssertTrue(CGRectEqualToRect(bar.backgroundImageView.frame, background.bounds));
+        XCTAssertEqualWithAccuracy(CGRectGetMaxY(bar.shadowImageView.frame), CGRectGetMaxY(background.bounds), 0.01);
+    }
 }
 
-- (void)tearDown
-{
-    // Put teardown code here. This method is called after the invocation of each test method in the class.
-    [super tearDown];
-}
+- (void)testHiddenBarRestoresAdditionalSafeAreaInsets {
+    UIViewController *root = [[UIViewController alloc] init];
+    HBDNavigationController *nav = [[HBDNavigationController alloc] initWithRootViewController:root];
+    nav.view.frame = CGRectMake(0, 0, 466, 678);
+    [nav.view layoutIfNeeded];
+    HBDNavigationBar *bar = (HBDNavigationBar *)nav.navigationBar;
+    XCTAssertGreaterThan(CGRectGetHeight(bar.bounds), 0);
+    UIEdgeInsets insets = UIEdgeInsetsMake(8, 12, 16, 20);
+    root.additionalSafeAreaInsets = insets;
 
-- (void)testExample
-{
-    XCTFail(@"No implementation for \"%s\"", __PRETTY_FUNCTION__);
+    root.hbd_barHidden = YES;
+    [root hbd_setNeedsUpdateNavigationBar];
+    XCTAssertEqualWithAccuracy(root.additionalSafeAreaInsets.top, insets.top - CGRectGetHeight(bar.bounds), 0.01);
+    XCTAssertEqual(root.additionalSafeAreaInsets.right, insets.right);
+    XCTAssertNil([bar hitTest:CGPointMake(1, 1) withEvent:nil]);
+    [root hbd_setNeedsUpdateNavigationBar];
+    XCTAssertEqualWithAccuracy(root.additionalSafeAreaInsets.top, insets.top - CGRectGetHeight(bar.bounds), 0.01);
+
+    root.hbd_barHidden = NO;
+    [root hbd_setNeedsUpdateNavigationBar];
+    XCTAssertTrue(UIEdgeInsetsEqualToEdgeInsets(root.additionalSafeAreaInsets, insets));
 }
 
 @end

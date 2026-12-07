@@ -314,8 +314,8 @@
                         <viewLayoutGuide key="safeArea" id="1N1-MY-49k"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstItem="FtJ-GP-gT4" firstAttribute="leading" secondItem="Vt1-dV-XnG" secondAttribute="leading" id="5Id-e2-fN0"/>
-                            <constraint firstAttribute="trailing" secondItem="FtJ-GP-gT4" secondAttribute="trailing" id="CY9-GZ-S9y"/>
+                            <constraint firstItem="FtJ-GP-gT4" firstAttribute="leading" secondItem="1N1-MY-49k" secondAttribute="leading" id="5Id-e2-fN0"/>
+                            <constraint firstItem="1N1-MY-49k" firstAttribute="trailing" secondItem="FtJ-GP-gT4" secondAttribute="trailing" id="CY9-GZ-S9y"/>
                             <constraint firstAttribute="bottom" secondItem="FtJ-GP-gT4" secondAttribute="bottom" id="hIx-c4-GJu"/>
                             <constraint firstItem="FtJ-GP-gT4" firstAttribute="top" secondItem="Vt1-dV-XnG" secondAttribute="top" id="ylI-Rr-aLp"/>
                         </constraints>

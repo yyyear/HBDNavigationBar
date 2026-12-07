@@ -165,7 +165,7 @@ If you need to hide the status bar, use this lib with [HBDStatusBar](https://git
 
 ## Requirements
 
-iOS 8+
+iOS 15+
 
 ## Installation
 

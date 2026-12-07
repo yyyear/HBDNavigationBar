@@ -215,7 +215,7 @@ self.window.rootViewController = [[HBDNavigationController alloc] initWithRootVi
 
 ## Requirements
 
-iOS 9+
+iOS 15+
 
 ## Installation
 

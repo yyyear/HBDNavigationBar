@@ -8,10 +8,25 @@
 
 #import "HBDAppDelegate.h"
 
+@interface HBDSceneDelegate : UIResponder <UIWindowSceneDelegate>
+
+@property(nonatomic, strong) UIWindow *window;
+
+@end
+
+@implementation HBDSceneDelegate
+@end
+
 @implementation HBDAppDelegate
 
+- (UISceneConfiguration *)application:(UIApplication *)application
+    configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession
+    options:(UISceneConnectionOptions *)options {
+    return [UISceneConfiguration configurationWithName:@"Default Configuration"
+                                           sessionRole:connectingSceneSession.role];
+}
+
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    self.window.backgroundColor = UIColor.blackColor;
     [[UINavigationBar appearance] setBackIndicatorImage:[UIImage imageNamed:@"icon_back"]];
     [[UINavigationBar appearance] setBackIndicatorTransitionMaskImage:[UIImage imageNamed:@"icon_back"]];
     // [[UINavigationBar appearance] setBarTintColor: [UIColor colorWithRed:247/255.0 green:247/255.0 blue:247/255.0 alpha:0.8]];
