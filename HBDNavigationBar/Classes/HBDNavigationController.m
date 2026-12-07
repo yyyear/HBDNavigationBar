@@ -17,6 +17,40 @@ static CGFloat HBDHairlineWidthForView(UIView *view) {
     return 1.f;
 }
 
+static void HBDSetBlurBackgroundAlpha(UIVisualEffectView *view, CGFloat alpha) {
+    if (@available(iOS 27.0, *)) {
+        // Keep the effect view at full alpha so UIKit can sample the content behind it.
+        static char animatorKey;
+        UIViewPropertyAnimator *animator = objc_getAssociatedObject(view, &animatorKey);
+        view.contentView.alpha = alpha;
+        if (alpha <= 0 || alpha >= 1) {
+            if (animator) {
+                [animator stopAnimation:YES];
+                objc_setAssociatedObject(view, &animatorKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            }
+            if (alpha <= 0) {
+                view.effect = nil;
+            } else if (!view.effect || animator) {
+                view.effect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleLight];
+            }
+            return;
+        }
+
+        if (!animator) {
+            view.effect = nil;
+            __weak UIVisualEffectView *effectView = view;
+            animator = [[UIViewPropertyAnimator alloc] initWithDuration:1 curve:UIViewAnimationCurveLinear animations:^{
+                effectView.effect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleLight];
+            }];
+            [animator pauseAnimation];
+            objc_setAssociatedObject(view, &animatorKey, animator, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
+        animator.fractionComplete = alpha;
+    } else {
+        view.alpha = alpha;
+    }
+}
+
 static void HBDUpdateHiddenBarInset(UIViewController *vc, UIView *navigationBar) {
     if (!vc) {
         return;
@@ -739,10 +773,10 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 
 - (void)updateNavigationBarAlphaForViewController:(UIViewController *)vc {
     if (vc.hbd_computedBarImage) {
-        self.navigationBar.fakeView.alpha = 0;
+        HBDSetBlurBackgroundAlpha(self.navigationBar.fakeView, 0);
         self.navigationBar.backgroundImageView.alpha = vc.hbd_barAlpha;
     } else {
-        self.navigationBar.fakeView.alpha = vc.hbd_barAlpha;
+        HBDSetBlurBackgroundAlpha(self.navigationBar.fakeView, vc.hbd_barAlpha);
         self.navigationBar.backgroundImageView.alpha = 0;
     }
 
@@ -756,7 +790,7 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 
 - (void)showFakeBarFrom:(UIViewController *)from to:(UIViewController *_Nonnull)to {
     [UIView performWithoutAnimation:^{
-        self.navigationBar.fakeView.alpha = 0;
+        HBDSetBlurBackgroundAlpha(self.navigationBar.fakeView, 0);
         self.navigationBar.shadowImageView.alpha = 0;
         self.navigationBar.backgroundImageView.alpha = 0;
         [self showFakeBarFrom:from];
@@ -772,10 +806,9 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
     [from.view addSubview:self.fromFakeImageView];
 
     self.fromFakeBar.contentView.backgroundColor = from.hbd_computedBarTintColor;
-    self.fromFakeBar.alpha = from.hbd_computedBarImage ? 0 : from.hbd_barAlpha;
-
     self.fromFakeBar.frame = frame;
     [from.view addSubview:self.fromFakeBar];
+    HBDSetBlurBackgroundAlpha(self.fromFakeBar, self.fromFakeImageView.image ? 0 : from.hbd_barAlpha);
 
     self.fromFakeShadow.alpha = from.hbd_computedBarShadowAlpha;
     self.fromFakeShadow.frame = [self fakeShadowFrameWithBarFrame:self.fromFakeBar.frame];
@@ -790,9 +823,9 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
     [to.view addSubview:self.toFakeImageView];
 
     self.toFakeBar.contentView.backgroundColor = to.hbd_computedBarTintColor;
-    self.toFakeBar.alpha = to.hbd_computedBarImage ? 0 : to.hbd_barAlpha;
     self.toFakeBar.frame = frame;
     [to.view addSubview:self.toFakeBar];
+    HBDSetBlurBackgroundAlpha(self.toFakeBar, self.toFakeImageView.image ? 0 : to.hbd_barAlpha);
 
     self.toFakeShadow.alpha = to.hbd_computedBarShadowAlpha;
     self.toFakeShadow.frame = [self fakeShadowFrameWithBarFrame:self.toFakeBar.frame];
@@ -802,6 +835,7 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 - (UIVisualEffectView *)fromFakeBar {
     if (!_fromFakeBar) {
         _fromFakeBar = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleLight]];
+        _fromFakeBar.userInteractionEnabled = NO;
     }
     return _fromFakeBar;
 }
@@ -809,6 +843,7 @@ void printViewHierarchy(UIView *view, NSString *prefix) {
 - (UIVisualEffectView *)toFakeBar {
     if (!_toFakeBar) {
         _toFakeBar = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleLight]];
+        _toFakeBar.userInteractionEnabled = NO;
     }
     return _toFakeBar;
 }

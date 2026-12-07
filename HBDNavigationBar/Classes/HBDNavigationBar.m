@@ -72,7 +72,7 @@ static void hbd_exchangeImplementations(Class class, SEL originalSelector, SEL s
             if (self.backgroundImageView.alpha < 0.01) {
                 return nil;
             }
-        } else if (self.fakeView.alpha < 0.01) {
+        } else if (self.fakeView.alpha * self.fakeView.contentView.alpha < 0.01) {
             return nil;
         }
     }

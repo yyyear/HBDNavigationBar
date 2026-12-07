@@ -57,5 +57,49 @@
     XCTAssertTrue(UIEdgeInsetsEqualToEdgeInsets(root.additionalSafeAreaInsets, insets));
 }
 
+- (void)testBarAlphaUpdatesTintAndImageWithoutFadingNavigationItems {
+    UIViewController *root = [[UIViewController alloc] init];
+    root.hbd_barTintColor = UIColor.redColor;
+    root.title = @"Title";
+    UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithTitle:@"Action"
+                                                            style:UIBarButtonItemStylePlain
+                                                           target:nil
+                                                           action:nil];
+    root.navigationItem.rightBarButtonItem = button;
+    HBDNavigationController *nav = [[HBDNavigationController alloc] initWithRootViewController:root];
+    nav.view.frame = CGRectMake(0, 0, 466, 678);
+    [nav.view layoutIfNeeded];
+    HBDNavigationBar *bar = (HBDNavigationBar *)nav.navigationBar;
+
+    for (NSNumber *value in @[@0.5, @0, @1]) {
+        CGFloat alpha = value.doubleValue;
+        root.hbd_barAlpha = alpha;
+        [root hbd_setNeedsUpdateNavigationBar];
+        if (@available(iOS 27.0, *)) {
+            XCTAssertEqual(bar.fakeView.alpha, 1);
+            XCTAssertEqualWithAccuracy(bar.fakeView.contentView.alpha, alpha, 0.001);
+            if (alpha == 0) {
+                XCTAssertNil(bar.fakeView.effect);
+            } else if (alpha == 1) {
+                XCTAssertNotNil(bar.fakeView.effect);
+            }
+        } else {
+            XCTAssertEqualWithAccuracy(bar.fakeView.alpha, alpha, 0.001);
+        }
+        XCTAssertEqualWithAccuracy(bar.shadowImageView.alpha, alpha, 0.001);
+        XCTAssertEqual(bar.alpha, 1);
+        XCTAssertEqualObjects(bar.topItem.title, @"Title");
+        XCTAssertEqual(bar.topItem.rightBarButtonItem, button);
+    }
+
+    UIImage *image = [UIImage systemImageNamed:@"circle.fill"];
+    root.hbd_barImage = image;
+    root.hbd_barAlpha = 0.5;
+    [root hbd_setNeedsUpdateNavigationBar];
+    XCTAssertEqual(bar.backgroundImageView.image, image);
+    XCTAssertEqualWithAccuracy(bar.backgroundImageView.alpha, 0.5, 0.001);
+    XCTAssertEqual(bar.fakeView.alpha * bar.fakeView.contentView.alpha, 0);
+}
+
 @end
 
